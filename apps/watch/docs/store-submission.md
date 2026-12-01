@@ -13,7 +13,7 @@ publishing.
 
 ## TL;DR checklist
 
-- [x] Broaden the device list in `manifest.xml` (`<iq:products>`) — 94 submitted of 120 SDK-eligible (`tools/list-products.sh`); newest 26 deferred by Store-catalogue lag (see §1).
+- [x] Broaden the device list in `manifest.xml` (`<iq:products>`) — 100 submitted of 120 SDK-eligible (`tools/list-products.sh`); newest 20 deferred by Store-catalogue lag (see §1).
 - [x] Add per-screen-family drawable folders so every listed device builds (see §2).
 - [ ] Confirm every listed device compiles (`./build.sh fleet`), and check memory on the smallest one (fr55, 208px).
 - [ ] Replace the placeholder launcher icon with real app-icon art.
@@ -46,7 +46,7 @@ It's listed in `manifest.xml`:
 The list is generated, not hand-typed: `tools/list-products.sh` prints every
 watch-app device whose max firmware meets `minApiLevel` (currently `3.1.0`),
 excluding Edge cycling computers and handheld GPS units. It currently yields
-**120 devices** — of which **94 are actually submitted**; the newest 26 are held
+**120 devices** — of which **100 are actually submitted**; the newest 20 are held
 back by Store-catalogue lag (see below). (In VS Code the Monkey C extension's
 **"Edit Products"** editor does the same interactively.) To regenerate after an
 SDK update:
@@ -64,10 +64,10 @@ Two things to keep in mind as you widen the list:
   to devices you list, and users will expect it to work. Test at least one
   representative of each screen class (`./build.sh fleet` builds one per family).
 
-### Store catalogue lags the SDK (26 devices deferred)
+### Store catalogue lags the SDK (20 devices deferred)
 
 The SDK builds for 120 devices, but the manifest **submitted** to the Store
-lists **94**. Uploading the full 120 was rejected with:
+lists **100**. Uploading the full 120 was rejected with:
 
 ```
 "ERROR_WHILE_PROCESSING_MANIFEST": "There was an error processing the manifest file."
@@ -80,10 +80,9 @@ but the **Store's product catalogue hasn't registered those products yet**, so
 its manifest processor errors on them. A minimal 4-device upload and the trimmed
 94-device upload both succeeded, isolating it to that newest cohort.
 
-The 26 deferred devices:
+The 20 still deferred:
 
 ```
-fenix 8 (43/47mm, Solar 47/51mm), fenix 8 Pro 47mm, fenix E
 Forerunner 970, Forerunner 570 (42/47mm), Forerunner 170/170m, Forerunner 70
 vivoactive 6, Venu X1, Venu 4 (41/45mm)
 Instinct 3 (AMOLED 45/50mm, Solar 45mm), Instinct E (40/45mm), Instinct Crossover AMOLED
@@ -94,7 +93,10 @@ Enduro 3, Descent Mk3 (43/51mm), D2 Mach 2 Pro
 key, so widening later is free): move each id back into `<iq:products>`, rebuild
 the `.iq` (§5), and re-upload. If it still errors, that device isn't registered
 yet; drop it again and try the rest. The cut was made by "newest generation", so
-some 2024 devices (e.g. fenix 8) may already be acceptable — worth probing first.
+some 2024 devices may already be acceptable — worth probing first. The fenix 8
+line (43/47mm, Solar 47/51mm, Pro 47mm) and fenix E were the first to come back,
+in 0.10.0; they reuse existing screen families, so they needed only manifest
+entries.
 
 ## 2. Per-screen-family drawable folders
 
