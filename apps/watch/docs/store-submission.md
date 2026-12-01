@@ -94,9 +94,11 @@ key, so widening later is free): move each id back into `<iq:products>`, rebuild
 the `.iq` (§5), and re-upload. If it still errors, that device isn't registered
 yet; drop it again and try the rest. The cut was made by "newest generation", so
 some 2024 devices may already be acceptable — worth probing first. The fenix 8
-line (43/47mm, Solar 47/51mm, Pro 47mm) and fenix E were the first to come back,
-in 0.10.0; they reuse existing screen families, so they needed only manifest
-entries.
+line (43/47mm, Solar 47/51mm, Pro 47mm) and fenix E were the first to come back:
+the Store accepted the 0.10.0 upload with them on 2026-12-01. They run CIQ 6.0.2,
+so CIQ 6.x on its own is not what the Store was rejecting, and the remaining 20
+are worth probing the same way. They reuse existing screen families, so they
+needed only manifest entries.
 
 ## 2. Per-screen-family drawable folders
 
