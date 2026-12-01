@@ -21,6 +21,9 @@ import Toybox.System;
 //!              bottom-right button keeps its conventional Back/exit meaning, like
 //!              every other Garmin app. The first Next press reveals the cursor and
 //!              claims the button as Select — the Exit tile is then the way out.
+//!              Touch watches with the full button set (fēnix, epix) also get
+//!              Up/Down to move the highlight either way and an Up hold for
+//!              Settings, so they stay fully usable with touch switched off.
 //! Buttons (FR745): Up/Down move focus; Start selects the focused tile; Back/Lap
 //!              is the context Stop; Menu edits activities.
 //!
@@ -58,7 +61,14 @@ class StripDelegate extends WatchUi.InputDelegate {
     function onKey(evt as WatchUi.KeyEvent) as Lang.Boolean {
         var key = evt.getKey();
         if (_isTouch) {
-            if (key == WatchUi.KEY_ENTER) { _next(); return true; }      // top-right: cycle
+            if (key == WatchUi.KEY_ENTER) { _step(1); return true; }     // top-right: cycle
+            // Touch watches that also carry the full button set (fēnix, epix):
+            // Up/Down move the cursor both ways and an Up hold opens Settings, as
+            // on a button watch — so turning touch off, or wet hands, leaves every
+            // part of the strip reachable. The vívoactive 5 sends none of these.
+            if (key == WatchUi.KEY_UP) { _step(-1); return true; }
+            if (key == WatchUi.KEY_DOWN) { _step(1); return true; }
+            if (key == WatchUi.KEY_MENU) { _openConfig(); return true; }
             if (key == WatchUi.KEY_ESC) {                                // bottom-right
                 var held = (_escDownMs > 0) ? System.getTimer() - _escDownMs : 0;
                 _escDownMs = 0;
@@ -189,9 +199,10 @@ class StripDelegate extends WatchUi.InputDelegate {
 
     // ---- Touch button fallback (cycle + commit) ----
 
-    //! Top-right: advance the highlight one slot (loops, includes the End/Exit tile).
-    private function _next() as Void {
-        _ctrl.moveFocus(1);
+    //! Move the highlight `delta` slots (loops, includes the End/Exit tile): +1
+    //! from top-right or Down, -1 from Up.
+    private function _step(delta as Lang.Number) as Void {
+        _ctrl.moveFocus(delta);
         _view.revealCursor();
         _view.animateToWindow();
     }
