@@ -7,8 +7,8 @@ import Toybox.Application;
 //! spurious single taps that the app reads as real activity selections. When the
 //! preference is on, tile actuation and the confirm-end tick require a deliberate
 //! *double* tap of the same target within a short window, so a lone droplet tap
-//! is ignored (the strip also offers a button-driven touch-lock for full
-//! immersion). Default off = today's single-tap behaviour.
+//! is ignored (for full immersion the strip's physical buttons drive every
+//! action without touch). Default off = today's single-tap behaviour.
 //!
 //! `confirmsTap` is pure (no Storage / device APIs) so the double-tap rule is
 //! unit-tested in one place; load/save wrap the flag onto Application.Storage,
