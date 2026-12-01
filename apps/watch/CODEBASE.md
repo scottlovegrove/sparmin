@@ -207,6 +207,14 @@ over; from then on the Exit tile is the way out, so nobody is stranded.
 **FR745** buttons — Up(13)/Down(8) = focus; Start `KEY_ENTER`(4) = select;
 Back/Lap `KEY_ESC`(5) = Stop/Back; **hold-Up → `KEY_MENU`(7)** = Settings.
 
+**Touch with the full button set** (fēnix 7/8, epix 2, MARQ 2, Forerunner
+165/265/955/965: 29 watches in the manifest): the VA5 map, plus Up/Down moving the focus
+either way (revealing the cursor, like Next) and hold-Up → `KEY_MENU` =
+Settings at idle, so the strip stays fully usable with touch switched off. This
+is gated on `DeviceSettings.inputButtons` reporting Up *and* Down, never on the
+key arriving: on the VA5 and the Venu line the SDK maps `KEY_MENU` to a hold of
+the **bottom-right** button, which is the end/exit shortcut above.
+
 On a button device the trailing slot carries **Settings** instead, and only at
 idle (the config screen edits the strip, so it refuses to open mid-session).
 Hold-Up is the standard menu gesture but nothing on screen advertises it, and
