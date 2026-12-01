@@ -17,8 +17,8 @@ live HR, and (deferred) can POST a summary to a backend for Strava labelling.
 - **Type:** `watch-app`. **Primary hardware:** vívoactive 5 (390px AMOLED,
   touch) and Forerunner 745 (240px MIP, 5 buttons) — deliberately opposite ends
   of the input/display spectrum, and the two devices side-loaded/tested.
-  **Store range:** 94 Connect IQ wrist watches submitted (of 120 SDK-eligible
-  meeting `minApiLevel 3.1.0`; the newest 26 are deferred by Store-catalogue lag
+  **Store range:** 100 Connect IQ wrist watches submitted (of 120 SDK-eligible
+  meeting `minApiLevel 3.1.0`; the newest 20 are deferred by Store-catalogue lag
   — see docs/store-submission.md §1), covered by 15 screen-family resource
   folders. Nothing is device-hardcoded, so widening is a resources + manifest
   change only.
@@ -45,7 +45,7 @@ apps/watch/
 ├─ tools/                     # rasterise-icons.sh (regen family folders),
 │                             # list-products.sh (regen manifest device list)
 ├─ docs/store-submission.md   # How to publish to the Connect IQ Store
-├─ manifest.xml               # app id (permanent UUID), 94 products (of 120 eligible)
+├─ manifest.xml               # app id (permanent UUID), 100 products (of 120 eligible)
 ├─ monkey.jungle              # build config (family dirs auto-selected)
 ├─ build.sh                   # ./build.sh (primaries) | fleet | test | all
 ├─ README.md                  # build/run, tests, design decisions
@@ -206,6 +206,14 @@ over; from then on the Exit tile is the way out, so nobody is stranded.
 
 **FR745** buttons — Up(13)/Down(8) = focus; Start `KEY_ENTER`(4) = select;
 Back/Lap `KEY_ESC`(5) = Stop/Back; **hold-Up → `KEY_MENU`(7)** = Settings.
+
+**Touch with the full button set** (fēnix 7/8, epix 2, MARQ 2, Forerunner
+165/265/955/965: 29 watches in the manifest): the VA5 map, plus Up/Down moving the focus
+either way (revealing the cursor, like Next) and hold-Up → `KEY_MENU` =
+Settings at idle, so the strip stays fully usable with touch switched off. This
+is gated on `DeviceSettings.inputButtons` reporting Up *and* Down, never on the
+key arriving: on the VA5 and the Venu line the SDK maps `KEY_MENU` to a hold of
+the **bottom-right** button, which is the end/exit shortcut above.
 
 On a button device the trailing slot carries **Settings** instead, and only at
 idle (the config screen edits the strip, so it refuses to open mid-session).

@@ -21,6 +21,9 @@ import Toybox.System;
 //!              bottom-right button keeps its conventional Back/exit meaning, like
 //!              every other Garmin app. The first Next press reveals the cursor and
 //!              claims the button as Select — the Exit tile is then the way out.
+//!              Touch watches with the full button set (fēnix, epix) also get
+//!              Up/Down to move the highlight either way and an Up hold for
+//!              Settings, so they stay fully usable with touch switched off.
 //! Buttons (FR745): Up/Down move focus; Start selects the focused tile; Back/Lap
 //!              is the context Stop; Menu edits activities.
 //!
@@ -32,6 +35,7 @@ class StripDelegate extends WatchUi.InputDelegate {
     private var _session as SessionManager;
     private var _ctrl as StripController;
     private var _isTouch as Lang.Boolean;
+    private var _hasUpDown as Lang.Boolean;          // dedicated Up and Down buttons (fēnix, epix, FR745)
     private var _dragStartX as Lang.Number = 0;
     private var _dragStartVisual as Lang.Float = 0.0;
     private var _lastTapId = null;                  // armed tile for the double-tap gate
@@ -44,6 +48,8 @@ class StripDelegate extends WatchUi.InputDelegate {
         _session = view.getSession();
         _ctrl = view.getController();
         _isTouch = view.isTouch();
+        var upDown = System.BUTTON_INPUT_UP | System.BUTTON_INPUT_DOWN;
+        _hasUpDown = (System.getDeviceSettings().inputButtons & upDown) == upDown;
     }
 
     private function now() as Lang.Number {
@@ -58,7 +64,18 @@ class StripDelegate extends WatchUi.InputDelegate {
     function onKey(evt as WatchUi.KeyEvent) as Lang.Boolean {
         var key = evt.getKey();
         if (_isTouch) {
-            if (key == WatchUi.KEY_ENTER) { _next(); return true; }      // top-right: cycle
+            if (key == WatchUi.KEY_ENTER) { _step(1); return true; }     // top-right: cycle
+            // Touch watches that also carry the full button set (fēnix, epix):
+            // Up/Down move the cursor both ways and an Up hold opens Settings, as
+            // on a button watch, so turning touch off, or wet hands, leaves every
+            // part of the strip reachable. Gated on the buttons being there, not
+            // on the key arriving: on the vívoactive 5 and the Venu line KEY_MENU
+            // is a hold of the bottom-right button, the end/exit shortcut below.
+            if (_hasUpDown) {
+                if (key == WatchUi.KEY_UP) { _step(-1); return true; }
+                if (key == WatchUi.KEY_DOWN) { _step(1); return true; }
+                if (key == WatchUi.KEY_MENU) { _openConfig(); return true; }
+            }
             if (key == WatchUi.KEY_ESC) {                                // bottom-right
                 var held = (_escDownMs > 0) ? System.getTimer() - _escDownMs : 0;
                 _escDownMs = 0;
@@ -189,9 +206,10 @@ class StripDelegate extends WatchUi.InputDelegate {
 
     // ---- Touch button fallback (cycle + commit) ----
 
-    //! Top-right: advance the highlight one slot (loops, includes the End/Exit tile).
-    private function _next() as Void {
-        _ctrl.moveFocus(1);
+    //! Move the highlight `delta` slots (loops, includes the End/Exit tile): +1
+    //! from top-right or Down, -1 from Up.
+    private function _step(delta as Lang.Number) as Void {
+        _ctrl.moveFocus(delta);
         _view.revealCursor();
         _view.animateToWindow();
     }

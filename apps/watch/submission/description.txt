@@ -33,9 +33,6 @@ Features
 
 Water-safe touch (touchscreen watches)
 
-Spa screens get wet, and warm droplets can fire off taps you never made — enough to start or switch an activity by accident. Turn on Water-safe touch in Settings and two things change:
+Spa screens get wet, and warm droplets can fire off taps you never made — enough to start or switch an activity by accident. Turn on Water-safe touch in Settings and selecting an activity (or confirming the end of a session) needs a deliberate double tap of the same tile, so a stray droplet tap is ignored. It's off by default.
 
-- Selecting an activity (or confirming the end of a session) needs a deliberate double tap of the same tile, so a stray droplet tap is ignored.
-- A touch-lock lets you disable the screen entirely for a full soak; the app shows a padlock while locked, and the physical Stop button still works, so you can always end the session.
-
-It's off by default. You can also move through the activity list with the physical buttons on a touchscreen watch — the thing you want when your hands and the screen are both wet. On button watches there's nothing to enable; the buttons are already splash-proof.
+When your hands and the screen are both wet, the physical buttons on a touchscreen watch can drive the whole activity list, ending the session included. On watches with Up and Down buttons, such as fēnix, epix and Forerunner 965, those move through the list too, and holding Up opens Settings. On button watches there's nothing to enable; the buttons are already splash-proof.

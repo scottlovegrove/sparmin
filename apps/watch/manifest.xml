@@ -15,14 +15,14 @@
         name="@Strings.AppName"
         type="watch-app">
 
-        <!-- Devices this app is submitted for: 94 Connect IQ wrist watches.
+        <!-- Devices this app is submitted for: 100 Connect IQ wrist watches.
              The full SDK-eligible set is 120 (see tools/list-products.sh), but the
              Connect IQ Store's product catalogue lags the SDK — uploading the
              newest hardware generation (CIQ API 6.x plus the 2025 Instinct/Descent
-             lines) is rejected with ERROR_WHILE_PROCESSING_MANIFEST because the
-             store doesn't have those products registered yet. Those 26 devices are
-             deferred; add them back here (and rebuild the .iq) as the store starts
-             accepting them. See docs/store-submission.md §1. Drawables resolve by
+             lines) was rejected with ERROR_WHILE_PROCESSING_MANIFEST because the
+             store didn't have those products registered yet. The fēnix 8 line and
+             fēnix E are back; the other 20 devices are still deferred. Add them
+             back here (and rebuild the .iq) as the store starts accepting them. See docs/store-submission.md §1. Drawables resolve by
              screen-family qualifier (resources-<deviceFamily>/). -->
         <iq:products>
             <iq:product id="approachs50"/>
@@ -64,7 +64,13 @@
             <iq:product id="fenix7x"/>
             <iq:product id="fenix7xpro"/>
             <iq:product id="fenix7xpronowifi"/>
+            <iq:product id="fenix843mm"/>
+            <iq:product id="fenix847mm"/>
+            <iq:product id="fenix8pro47mm"/>
+            <iq:product id="fenix8solar47mm"/>
+            <iq:product id="fenix8solar51mm"/>
             <iq:product id="fenixchronos"/>
+            <iq:product id="fenixe"/>
             <iq:product id="fr165"/>
             <iq:product id="fr165m"/>
             <iq:product id="fr245"/>
